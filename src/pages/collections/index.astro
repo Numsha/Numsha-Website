@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { collections, thaiMonth } from '../../lib/data.js';
+---
+<Base title="คอลเลกชัน" current="collections" description="รวมคอลเลกชันเสื้อผ้า NUMSHA ทั้งหมด ใหม่ล่าสุดอยู่ด้านบน">
+  <section class="band wrap">
+    <div class="head"><h1>คอลเลกชัน</h1><span class="count">{collections.length} คอลเลกชัน</span></div>
+    {collections.length === 0 ? (
+      <p class="empty">ยังไม่มีคอลเลกชัน</p>
+    ) : (
+      <div class="grid">
+        {collections.map((c) => (
+          <a class="plate" href={`/collections/${c.slug}/`}>
+            <figure><img src={c.cover} alt={c.title} loading="lazy" /></figure>
+            <div class="cap">
+              <h3>{c.title}</h3>
+              <p class="muted">{thaiMonth(c.date)}</p>
+              {c.summary && <p>{c.summary}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

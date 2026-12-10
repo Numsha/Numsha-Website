@@ -1,0 +1,121 @@
+# ตั้งค่า Pages CMS (app.pagescms.org) — กำหนดว่าทีมแก้อะไรได้บ้าง
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, gif, svg]
+
+content:
+  - name: collections
+    label: คอลเลกชัน
+    type: collection
+    path: content/collections
+    filename: "{year}-{month}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: ชื่อคอลเลกชัน
+        type: string
+        required: true
+      - name: date
+        label: วันที่เปิดตัว
+        type: date
+        required: true
+      - name: published
+        label: แสดงบนเว็บไซต์
+        type: boolean
+        default: true
+      - name: cover
+        label: รูปปก (แนวตั้ง 4:5 จะสวยที่สุด)
+        type: image
+        required: true
+      - name: images
+        label: รูปในคอลเลกชัน (เพิ่มได้หลายรูป)
+        type: image
+        list: true
+      - name: summary
+        label: คำโปรยสั้นๆ (1–2 บรรทัด)
+        type: text
+      - name: body
+        label: รายละเอียดเพิ่มเติม
+        type: rich-text
+
+  - name: branches
+    label: สาขา
+    type: file
+    path: content/branches.json
+    format: json
+    fields:
+      - name: branches
+        label: รายชื่อสาขา
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: ชื่อสาขา
+            type: string
+            required: true
+          - name: mall
+            label: ห้าง / อาคาร
+            type: string
+          - name: floor
+            label: ชั้น / โซน / เลขห้อง
+            type: string
+          - name: province
+            label: จังหวัด
+            type: string
+          - name: region
+            label: ภาค
+            type: select
+            options:
+              values: [กรุงเทพฯ และปริมณฑล, ภาคกลาง, ภาคตะวันออก, ภาคเหนือ, ภาคอีสาน, ภาคใต้]
+          - name: hours
+            label: เวลาเปิด–ปิด
+            type: string
+          - name: phone
+            label: เบอร์โทรสาขา
+            type: string
+          - name: map
+            label: ลิงก์ Google Maps
+            type: string
+          - name: photo
+            label: รูปหน้าร้าน (ไม่ใส่ก็ได้)
+            type: image
+
+  - name: settings
+    label: ช่องทางติดต่อ
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: tagline
+        label: คำโปรยแบรนด์ (หน้าแรก)
+        type: string
+      - name: line_url
+        label: ลิงก์ LINE OA
+        type: string
+      - name: line_id
+        label: LINE ID (เช่น @numsha)
+        type: string
+      - name: facebook
+        label: Facebook
+        type: string
+      - name: instagram
+        label: Instagram
+        type: string
+      - name: tiktok
+        label: TikTok
+        type: string
+      - name: shopee
+        label: Shopee
+        type: string
+      - name: phone
+        label: เบอร์โทรติดต่อ
+        type: string
+      - name: email
+        label: อีเมล
+        type: string

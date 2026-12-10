@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { branches, regionsInUse } from '../lib/data.js';
+---
+<Base title="สาขา" current="stores" description={`หน้าร้าน NUMSHA ${branches.length} สาขา พร้อมชั้น เวลาเปิด–ปิด และแผนที่ Google Maps`}>
+  <section class="band wrap">
+    <div class="head"><h1>สาขา NUMSHA</h1><span class="count" id="count">{branches.length} สาขา</span></div>
+
+    <input class="search" id="q" type="search" placeholder="ค้นหาชื่อห้าง หรือจังหวัด" aria-label="ค้นหาสาขา" />
+    <div class="filters" role="group" aria-label="กรองตามภาค">
+      <button class="chip" type="button" data-r="" aria-pressed="true">ทั้งหมด</button>
+      {regionsInUse.map((r) => <button class="chip" type="button" data-r={r} aria-pressed="false">{r}</button>)}
+    </div>
+
+    <div class="stores" id="list">
+      {branches.map((b) => (
+        <article class="store" data-region={b.region || ''} data-text={[b.name, b.mall, b.province, b.floor].join(' ').toLowerCase()}>
+          {b.photo && <img class="store-photo" src={b.photo} alt={`หน้าร้าน ${b.name}`} loading="lazy" />}
+          <h3>{b.name}</h3>
+          <p class="where" style="margin:0">{[b.mall, b.floor].filter(Boolean).join(' · ')}</p>
+          <div class="meta">
+            {b.province && <span>{b.province}</span>}
+            {b.hours && <span>เปิด {b.hours}</span>}
+            {b.phone && <span>โทร {b.phone}</span>}
+          </div>
+          <div class="go">
+            {b.map && <a class="btn solid" href={b.map} target="_blank" rel="noopener">เปิดแผนที่</a>}
+            {b.phone && <a class="btn" href={`tel:${b.phone.replace(/[^0-9+]/g, '')}`}>โทรหาสาขา</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="empty" id="none" hidden>ไม่พบสาขาที่ค้นหา</p>
+  </section>
+
+  <script>
+    {
+      const q = document.getElementById('q');
+      const chips = [...document.querySelectorAll('.chip')];
+      const cards = [...document.querySelectorAll('.store')];
+      const count = document.getElementById('count');
+      const none = document.getElementById('none');
+      let region = '';
+      const apply = () => {
+        const t = q.value.trim().toLowerCase();
+        let n = 0;
+        cards.forEach((c) => {
+          const ok = (!region || c.dataset.region === region) && (!t || c.dataset.text.includes(t));
+          c.hidden = !ok;
+          if (ok) n++;
+        });
+        count.textContent = `${n} สาขา`;
+        none.hidden = n > 0;
+      };
+      chips.forEach((b) => b.addEventListener('click', () => {
+        region = b.dataset.r;
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      }));
+      q.addEventListener('input', apply);
+    }
+  </script>
+</Base>

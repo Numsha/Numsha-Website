@@ -1,0 +1,77 @@
+---
+import '../styles/site.css';
+import { contacts, settings, branches } from '../lib/data.js';
+
+const { title, description = settings.tagline, image = '', current = '' } = Astro.props;
+const fullTitle = title ? `${title} | NUMSHA` : 'NUMSHA — เสื้อผ้าแฟชั่น';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : '';
+
+const nav = [
+  { href: '/', label: 'หน้าแรก', key: 'home' },
+  { href: '/collections/', label: 'คอลเลกชัน', key: 'collections' },
+  { href: '/stores/', label: 'สาขา', key: 'stores' },
+  { href: '/#contact', label: 'ติดต่อ', key: 'contact' },
+];
+
+const sameAs = [settings.facebook, settings.instagram, settings.tiktok, settings.shopee].filter(Boolean);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  name: 'NUMSHA',
+  url: Astro.site.href,
+  description: settings.tagline,
+  sameAs,
+  ...(settings.phone ? { telephone: settings.phone } : {}),
+  department: branches.map((b) => ({
+    '@type': 'ClothingStore',
+    name: `NUMSHA ${b.name}`,
+    address: { '@type': 'PostalAddress', streetAddress: [b.mall, b.floor].filter(Boolean).join(' '), addressRegion: b.province, addressCountry: 'TH' },
+    ...(b.hours ? { openingHours: b.hours } : {}),
+    ...(b.phone ? { telephone: b.phone } : {}),
+    ...(b.map ? { hasMap: b.map } : {}),
+  })),
+};
+---
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/" aria-label="NUMSHA หน้าแรก">NUMSHA</a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="foot" id="footer">
+    <div class="foot-in">
+      <div>
+        <p class="logo">NUMSHA</p>
+        <p class="muted">{settings.tagline}</p>
+      </div>
+      <ul class="foot-links">
+        {contacts.map((c) => <li><span class="muted">{c.label}</span> <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.text}</a></li>)}
+      </ul>
+      <p class="muted small">© {new Date().getFullYear()} NUMSHA BRAND</p>
+    </div>
+  </footer>
+</body>
+</html>
