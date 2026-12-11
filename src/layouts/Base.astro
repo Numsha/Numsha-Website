@@ -53,7 +53,9 @@ const ld = {
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="/" aria-label="NUMSHA หน้าแรก">NUMSHA</a>
+    <a class="logo" href="/" aria-label="NUMSHA หน้าแรก">
+      {settings.logo ? <img class="logo-img" src={settings.logo} alt="Numsha" width="218" height="72" /> : 'NUMSHA'}
+    </a>
     <nav class="nav" aria-label="เมนูหลัก">
       {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
     </nav>

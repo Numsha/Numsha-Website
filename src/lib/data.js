@@ -38,7 +38,7 @@ export const thaiMonth = (d) =>
   d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long' });
 
 export const contacts = [
-  { key: 'line', label: 'LINE', href: settings.line_url, text: settings.line_id || 'LINE Official' },
+  { key: 'line', label: 'LINE', href: settings.line_url, text: settings.line_id || 'แชทกับเราทาง LINE OA' },
   { key: 'facebook', label: 'Facebook', href: settings.facebook, text: 'Numshabrand' },
   { key: 'instagram', label: 'Instagram', href: settings.instagram, text: '@numsha_brand' },
   { key: 'tiktok', label: 'TikTok', href: settings.tiktok, text: 'TikTok' },

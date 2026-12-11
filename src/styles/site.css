@@ -47,6 +47,10 @@ p { margin: 0 0 1em; max-width: 68ch }
   border-bottom: 1px solid var(--line);
 }
 .logo { font-weight: 600; font-size: 22px; letter-spacing: .06em; text-decoration: none }
+.logo-img { height: 40px; width: auto }
+@media (prefers-color-scheme: dark) { .logo-img { filter: invert(1) } }
+:root[data-theme=light] .logo-img { filter: none }
+:root[data-theme=dark] .logo-img { filter: invert(1) }
 .nav { display: flex; flex-wrap: wrap; gap: 4px }
 .nav a { padding: 10px 12px; text-decoration: none; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center }
 .nav a:hover { background: var(--stone) }
