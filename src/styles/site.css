@@ -94,6 +94,7 @@ p { margin: 0 0 1em; max-width: 68ch }
 .stores { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px }
 .store { border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 6px; background: var(--bg) }
 .store .where { font-size: 15px }
+.store .spot { margin: 2px 0 0; font-size: 15px; line-height: 1.5 }
 .store .meta { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px }
 .store .meta span { white-space: nowrap }
 .store .go { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px }

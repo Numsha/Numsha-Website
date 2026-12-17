@@ -63,7 +63,7 @@ content:
             label: ห้าง / อาคาร
             type: string
           - name: floor
-            label: ชั้น / โซน / เลขห้อง
+            label: ตำแหน่งในห้าง (ชั้น / จุดสังเกต)
             type: string
           - name: province
             label: จังหวัด

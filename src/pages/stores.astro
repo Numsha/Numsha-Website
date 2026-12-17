@@ -17,7 +17,8 @@ import { branches, regionsInUse } from '../lib/data.js';
         <article class="store" data-region={b.region || ''} data-text={[b.name, b.mall, b.province, b.floor].join(' ').toLowerCase()}>
           {b.photo && <img class="store-photo" src={b.photo} alt={`หน้าร้าน ${b.name}`} loading="lazy" />}
           <h3>{b.name}</h3>
-          <p class="where" style="margin:0">{[b.mall, b.floor].filter(Boolean).join(' · ')}</p>
+          {b.mall && <p class="where" style="margin:0">{b.mall}</p>}
+          {b.floor && <p class="spot">{b.floor}</p>}
           <div class="meta">
             {b.province && <span>{b.province}</span>}
             {b.hours && <span>เปิด {b.hours}</span>}
